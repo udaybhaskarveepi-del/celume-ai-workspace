@@ -1,0 +1,71 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans: "Inter", system-ui, "Segoe UI", Roboto, sans-serif;
+
+  --color-brand-50: #f3f1ff;
+  --color-brand-100: #e9e5ff;
+  --color-brand-200: #d4cdff;
+  --color-brand-300: #b3a4ff;
+  --color-brand-400: #8d72ff;
+  --color-brand-500: #6d4aff;
+  --color-brand-600: #5a30f0;
+  --color-brand-700: #4a23cc;
+  --color-brand-800: #3d1ea3;
+  --color-brand-900: #341d82;
+
+  --color-surface-light: #ffffff;
+  --color-surface-dark: #15151f;
+}
+
+@layer base {
+  * {
+    @apply border-slate-200 dark:border-slate-800;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-slate-50 text-slate-900 dark:bg-[#0b0b12] dark:text-slate-100 antialiased;
+    font-family: var(--font-sans);
+  }
+}
+
+@layer utilities {
+  .app-bg-mesh {
+    background-color: #f8fafc;
+    background-image:
+      radial-gradient(circle at 10% 12%, rgba(109, 74, 255, 0.22) 0%, transparent 60%),
+      radial-gradient(circle at 88% 8%, rgba(59, 130, 246, 0.18) 0%, transparent 58%),
+      radial-gradient(circle at 82% 88%, rgba(236, 72, 153, 0.16) 0%, transparent 60%),
+      radial-gradient(circle at 12% 90%, rgba(245, 158, 11, 0.14) 0%, transparent 55%);
+  }
+
+  .dark .app-bg-mesh {
+    background-color: #0b0b12;
+    background-image:
+      radial-gradient(circle at 10% 12%, rgba(109, 74, 255, 0.45) 0%, transparent 60%),
+      radial-gradient(circle at 88% 8%, rgba(59, 130, 246, 0.35) 0%, transparent 58%),
+      radial-gradient(circle at 82% 88%, rgba(236, 72, 153, 0.28) 0%, transparent 60%),
+      radial-gradient(circle at 12% 90%, rgba(245, 158, 11, 0.22) 0%, transparent 55%);
+  }
+
+  .scrollbar-thin {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(148 163 184 / 0.4) transparent;
+  }
+  .scrollbar-thin::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+  .scrollbar-thin::-webkit-scrollbar-thumb {
+    background-color: rgb(148 163 184 / 0.4);
+    border-radius: 9999px;
+  }
+}
